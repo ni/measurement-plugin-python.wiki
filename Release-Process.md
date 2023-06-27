@@ -4,6 +4,14 @@ Active development for the next release occurs on the `main` branch.
 
 During finalization, we create a release branch (e.g. `releases/1.2`) in order to control which changes target the imminent release vs. the next release after that. Changes that are intended for both the imminent release and subsequent releases should be made in the `main` branch and cherry-picked into the release branch. Changes that only apply to the imminent release (such as version numbers) may be made directly in the release branch.
 
+## Versioning
+
+- This project uses semantic versioning. Compatibility breakage should be rare and should be accompanied by incrementing the major version.
+  - This does not apply to examples or code that ships with the examples (e.g. `_helpers.py`, `_nidcpower_helpers.py`, `teststand_fixture.py`).
+- After creating a new release branch, update `pyproject.toml` in the `main` branch to have the next pre-release version number. For example, after creating `releases/1.2`, update `pyproject.toml` to specify `version = "1.3.0-dev0"`. This reduces confusion about which branch is which.
+- It is not necessary to manually update the version in `pyproject.toml` before publishing each pre-release or release. The publish workflow does this automatically.
+- Manually update the `-devN` version when adding a new feature, so that you can update the examples that use the new feature to depend on this version.
+
 ## Tagging
 
 Git tags for pre-releases are version numbers in the form `1.2.3-dev4`.
@@ -27,7 +35,7 @@ This automated workflow is initiated by manually creating a new release in the G
 - Click **Save draft**. Consider sharing the link to the draft release with the other repo maintainers.
 - Once the versions and release notes are ready, click **Publish release**.
 
-Once the automated workflow completes successfully, check that the new version number is visible in these locations:
+Once the automated workflow completes successfully, check that the new version is visible in these locations:
 - https://pypi.org/project/ni-measurementlink-service/#history
 - https://pypi.org/project/ni-measurementlink-generator/#history
 - https://ni.github.io/measurementlink-python/
