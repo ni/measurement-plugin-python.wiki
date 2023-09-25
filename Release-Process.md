@@ -39,3 +39,12 @@ Once the automated workflow completes successfully, check that the new version i
 - https://pypi.org/project/ni-measurementlink-service/#history
 - https://pypi.org/project/ni-measurementlink-generator/#history
 - https://ni.github.io/measurementlink-python/
+
+## Cherry-Picking
+
+To cherry-pick a change into a release branch:
+- Make sure the PR submitting the change to the `main` branch is completed.
+- Check out the target release branch and create a dev branch.
+- Run `git log main` and find the commit id for the merged PR (not your dev branch commit id).
+- Run `git cherry-pick <commit-id>`. If there are conflicts, resolve them and re-test.
+- Push the dev branch to GitHub and create a PR with a `[releases/N.N]` prefix in the title.
