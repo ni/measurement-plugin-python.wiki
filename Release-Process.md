@@ -47,6 +47,6 @@ To cherry-pick a change into a release branch:
 - Check out the target release branch and create a dev branch.
 - Run `git log main` and find the commit id for the merged PR (not your dev branch commit id).
 - Run `git cherry-pick <commit-id>`. If there are conflicts, resolve them and re-test.
-- Push the dev branch to GitHub and create a PR[.
-  - Prefix the title with `[releases/N.N] `
+- Push the dev branch to GitHub and create a PR.
+  - Prefix the title with `[releases/N.N] `.
   - Include a link to the original PR in the description.
