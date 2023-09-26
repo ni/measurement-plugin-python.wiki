@@ -90,9 +90,9 @@ Pre-publishing steps:
   - Ensure that all examples depend on a released version such as "^1.x.0" (not "^1.x.0-dev3").
   - Ensure that `allow-prereleases` has been removed from all examples.
   - Ensure that the `file = "../.."` dependencies in the dev dependency group have been commented out.
-- Temporarily remove "Check examples" from **Require status checks to pass before merging** for the `releases/1.x` branch. This is necessary because the example projects now depend on a version of `ni-measurementlink-service` that has not been published.
+- In the `releases/1.x` settings, temporarily remove "Check examples" from **Require status checks to pass before merging**. This is necessary because the example projects now depend on a version of `ni-measurementlink-service` that has not been published.
 
 Post-publishing steps:
 
 - In `main`, update the example `pyproject.toml` dependencies. Since version 1.x.0 has been published, this should not make the "Check examples" workflow fail. 
-- Restore "Check examples" in **Require status checks to pass before merging** for the `releases/1.x` branch.
+- In the `releases/1.x` settings, restore "Check examples" in **Require status checks to pass before merging**.
