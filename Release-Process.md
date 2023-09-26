@@ -51,3 +51,45 @@ To cherry-pick a change into a release branch:
 - Push the dev branch to GitHub and create a PR.
   - Prefix the title with `[releases/N.N] ` where N.N is the release branch version.
   - Include a link to the original PR in the description.
+
+## Example Versioning
+
+Each example project has its own `pyproject.toml` that references `ni-measurementlink-service`. Normally, these should depend on a released version of `ni-measurementlink-service` (downloaded from PyPI):
+
+```toml
+[tool.poetry.dependencies]
+ni-measurementlink-service = {version = "^1.2.0"}
+```
+
+When updating examples to use unreleased features, it is necessary to temporarily depend on a pre-release version of `ni-measurementlink-service` (downloaded from PyPI). To do this, add `allow-prereleases`:
+
+```toml
+[tool.poetry.dependencies]
+ni-measurementlink-service = {version = "^1.3.0-dev2", allow-prereleases = true}
+```
+
+It may also be necessarily to temporarily depend on the local copy of `ni-measurementlink-service`, until the next pre-release is built. To do this, uncomment the `ni-measurementlink-service` dependency in the dev dependency group:
+
+```toml
+[tool.poetry.dependencies]
+ni-measurementlink-service = {version = "^1.3.0-dev2", allow-prereleases = true}
+
+[tool.poetry.group.dev.dependencies]
+# Uncomment to use prerelease dependencies.
+# ni-measurementlink-service = {path = "../..", develop = true}
+```
+
+## Publishing an Official Release (e.g. 1.x.0)
+
+Pre-publishing steps:
+
+- In `releases/1.x`, update the `ni-measurementlink-service` and `ni-measurementlink-generator` `pyproject.toml` files to specify `version = 1.x.0`, in order to work around https://github.com/ni/measurementlink-python/issues/162
+- In `releases/1.x`, update the example `pyproject.toml` dependencies:
+  - Ensure that all examples depend on a released version such as "^1.x.0" (not "^1.x.0-dev3").
+  - Ensure that `allow-prereleases` has been removed from all examples.
+  - Ensure that the `file = "../.."` dependencies in the dev dependency group have been commented out.
+- Temporarily remove "Check examples" from **Require status checks to pass before merging** for the `releases/1.x` branch. This is necessary because the example projects now depend on a version of `ni-measurementlink-service` that has not been published.
+
+Post-publishing steps:
+
+- In `main`, update the example `pyproject.toml` dependencies. Since version 1.x.0 has been published, this should not make the "Check examples" workflow fail. 
