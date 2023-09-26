@@ -79,6 +79,8 @@ ni-measurementlink-service = {version = "^1.3.0-dev2", allow-prereleases = true}
 # ni-measurementlink-service = {path = "../..", develop = true}
 ```
 
+In the future, we may be able to eliminate this complexity if [Poetry adds support for workspaces and sub-projects](https://www.github.com/python-poetry/poetry/issues/2270) or we adopt a Poetry workspace plugin.
+
 ## Publishing an Official Release (e.g. 1.x.0)
 
 Pre-publishing steps:
@@ -93,3 +95,4 @@ Pre-publishing steps:
 Post-publishing steps:
 
 - In `main`, update the example `pyproject.toml` dependencies. Since version 1.x.0 has been published, this should not make the "Check examples" workflow fail. 
+- Restore "Check examples" in **Require status checks to pass before merging** for the `releases/1.x` branch.
