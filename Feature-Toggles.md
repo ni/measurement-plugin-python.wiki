@@ -29,13 +29,13 @@ You can set these environment variables in the OS environment or in a `.env` fil
 ## Enabling Specific Features
 
 Regardless of the code readiness level, you can enable specific features by setting environment variables:
-- `MEASUREMENTLINK_ENABLE_<feature>=1`: enable the feature with the specified name 
+- `MEASUREMENTLINK_ENABLE_NEW_SESSION_API=1`: enable the `NEW_SESSION_API` feature
 
 ## Testing
 
 In automated tests, you can use marks to enable or disable specific features for a specific test function or test module:
-- `@pytest.mark.enable_feature_toggle(NEW_SESSION_API)`
-- `@pytest.mark.disable_feature_toggle(XY_DATA)`
+- `@pytest.mark.enable_feature_toggle(NEW_SESSION_API)`: enable the `NEW_SESSION_API` feature
+- `@pytest.mark.disable_feature_toggle(XY_DATA)`: disable the `XY_DATA` feature
 
 You can also use marks to set the code readiness level for a specific test function or test module:
-- `@pytest.mark.use_code_readiness(CodeReadiness.NEXT_RELEASE)`
+- `@pytest.mark.use_code_readiness(CodeReadiness.NEXT_RELEASE)`: allow features with code readiness of `NEXT_RELEASE` or `RELEASE`
