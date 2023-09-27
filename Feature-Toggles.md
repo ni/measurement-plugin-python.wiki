@@ -18,7 +18,7 @@ def do_session_stuff(...): ...
 
 ## Code Readiness
 
-Whether a feature is enabled is default is defined by comparing its "code readiness" against the global "code readiness level" for the process. By default, the code readiness level is `RELEASE`, so only features with a code readiness of `RELEASE` are enabled by default. 
+To determine whether a feature is enabled by default, the feature toggle code compares the feature's "code readiness" against the global "code readiness level" for the process. By default, the code readiness level is `RELEASE`, so only features with a code readiness of `RELEASE` are enabled by default. 
 
 You can change the code readiness level by setting environment variables:
 - `MEASUREMENTLINK_ALLOW_NEXT_RELEASE=1`: allow features with code readiness of `NEXT_RELEASE` or `RELEASE`
