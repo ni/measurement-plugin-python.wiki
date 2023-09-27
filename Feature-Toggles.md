@@ -33,7 +33,9 @@ Regardless of the code readiness level, you can enable specific features by sett
 
 ## Testing
 
-In automated tests, you can use marks to enable or disable specific features for a specific test function or test module:
+In automated tests, the default code readiness level is `PROTOTYPE`. Note that this applies only to the `pytest` process, not child processes.
+
+You can use marks to enable or disable specific features for a specific test function or test module:
 - `@pytest.mark.enable_feature_toggle(NEW_SESSION_API)`: enable the `NEW_SESSION_API` feature
 - `@pytest.mark.disable_feature_toggle(XY_DATA)`: disable the `XY_DATA` feature
 
