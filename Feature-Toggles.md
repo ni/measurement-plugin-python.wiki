@@ -24,7 +24,7 @@ You can change the code readiness level by setting environment variables:
 - `MEASUREMENTLINK_ALLOW_NEXT_RELEASE=1`: allow features with code readiness of `NEXT_RELEASE` or `RELEASE`
 - `MEASUREMENTLINK_ALLOW_INCOMPLETE=1`: allow features with code readiness of `INCOMPLETE`, `NEXT_RELEASE`, or `RELEASE`
 
-You can set these environment variables in the OS environment or in a `.env` file.
+You can set these environment variables in the OS environment or in a `.env` file. See [.env.sample](https://github.com/ni/measurementlink-python/blob/main/.env.sample) for a sample configuration file that you can use as a starting point.
 
 ## Enabling Specific Features
 
