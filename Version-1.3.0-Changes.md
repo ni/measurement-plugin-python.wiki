@@ -89,7 +89,7 @@
   * DeprecationWarning raised due to Pathlib.Path (#514)
   * Fix incorrect type hints for some new session management APIs. Mypy doesn't catch these because the driver APIs don't have type hints yet, but it affects auto-complete.
   * Fix deserialization of large messages (>= ~30 fields) (#554)
-  * fix: use os.path to avoid os errors for invalid file paths by @Jayaseelan-James in #575
+  * Use os.path to avoid os errors for invalid file paths (#575)
 * Development workflow improvements
   * We are now using Mend Renovate to update dependencies. (#444 #445 #470 #471)
   * We now have a self-hosted GitHub runner for running system tests. (#479)
