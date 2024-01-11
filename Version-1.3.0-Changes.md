@@ -25,11 +25,11 @@
   * The new reservation methods have type hints, which enable LSP-enabled text editors such as VS Code and PyCharm to auto-complete references to driver-specific session objects. For example, `reservation.get_nidmm_connection(pin).session.` should auto-complete by displaying the methods for the `nidmm.Session` class. To support these type hints, the new methods use generic protocol classes `TypedSessionInformation[TSession]` and `TypedConnection[TSession]`.
   * The `reservation.session_info` property now includes the session object(s) in the returned `SessionInformation` objects, if they have been created. However, clients are encouraged to use the type-safe `TypedSessionInformation[TSession]` objects returned from `reservation.initialize_${driver}_session(s)`.
   * TestStand code modules can also use the new `initialize_${driver}_sessions` methods. These methods accept an optional `initialization_behavior` enum parameter, which has `INITIALIZE_SESSION_THEN_DETACH` and `ATTACH_TO_SESSION_THEN_CLOSE` enum values designed for this use case.
-  * The example measurements and TestStand code modules have been updated to use the new session management API. As such, most of the examples now require `ni-measurementlink-service` version 1.3.0-dev0 or later. For example measurements that work with previous versions, use the examples zip file provided with that release on GitHub.
+  * The example measurements and TestStand code modules have been updated to use the new session management API. As such, most of the examples now require `ni-measurementlink-service` version 1.3.0 or later. For example measurements that work with previous versions, use the examples zip file provided with that release on GitHub.
 * Configuration via `.env` files (#421 #425 #441)
   * You can now configure `ni-measurementlink-service` settings by setting environment variables or creating a `.env` file.
     * A `.env` file is a text file containing environment variables in the form `VAR=value`. 
-    * The `.env` may be located in the measurement service's current working directory or one of its parent directories. For example, you can place a `.env` file at the root of this GitHub repo, in the `examples/nidcpower_source_dc_voltage` directory, or in `C:\ProgramData\National Instruments\MeasurementLink` for configuring statically registered services.
+    * The `.env` may be located in the measurement service's current working directory or one of its parent directories. For example, you can place a `.env` file in the 'examples' directory of this GitHub repo, in the `examples/nidcpower_source_dc_voltage` directory, or in `C:\ProgramData\National Instruments\MeasurementLink` for configuring statically registered services.
     * If the current working directory and its parents do not contain a `.env` file, the search falls back to the script/EXE path (if there is one) or the path of the Python module calling into `ni-measurementlink-service` (to support TestStand code modules).
     * Support for parsing the `.env` file is implemented by the 3rd party `python-decouple` package.
   * The modular instrument `initialize_${driver}_sessions(s)` methods allow you to use `.env` settings to override the IVI option string and specify simulation options.
@@ -40,9 +40,9 @@
     MEASUREMENTLINK_NIDCPOWER_BOARD_TYPE=PXIe
     MEASUREMENTLINK_NIDCPOWER_MODEL=4141
     ```
-  * The example measurements no longer have a hardcoded `USE_SIMULATION` constant that you must edit to enable/disable simulation. To enable simulation for all example measurements, copy `.env.simulation` to `.env` in the root of this Git repo.
+  * The example measurements no longer have a hardcoded `USE_SIMULATION` constant that you must edit to enable/disable simulation. To enable simulation for all example measurements, copy `.env.simulation` to `.env` in the 'examples' directory of this Git repo.
   * The VISA example measurements use `python-decouple` directly to read `MEASUREMENTLINK_VISA_DMM_SIMULATE` from the `.env` file.
-  * There are a few other `.env` settings for overriding the NI gRPC Device Server configuration and enabling feature toggles. For a complete reference, see `.env.sample` in the root of this Git repo.
+  * There are a few other `.env` settings for overriding the NI gRPC Device Server configuration and enabling feature toggles. For a complete reference, see `.env.sample` in the 'examples' directory of this Git repo.
 * Configuration settings
   * Rename GRPC_DEVICE_SERVER_ADDRESS and change it to a URL (#522)
 * Make gRPC extensions public (#545)
@@ -87,9 +87,7 @@
   * In the examples and generator templates, `start.bat` now assumes you are using an in-project virtualenv. (#416 #417)
   * The `DiscoveryClient` class now reads the MeasurementLink installation directories from the Windows registry instead of environment variables, eliminating the need to use `passenv` when testing with Tox. (#483 )
   * DeprecationWarning raised due to Pathlib.Path (#514)
-  * Fix incorrect type hints for some new session management APIs. Mypy doesn't catch these because the driver APIs don't have type hints yet, but it affects auto-complete.
   * Fix deserialization of large messages (>= ~30 fields) (#554)
-  * Use os.path to avoid os errors for invalid file paths (#575)
 * Development workflow improvements
   * We are now using Mend Renovate to update dependencies. (#444 #445 #470 #471)
   * We now have a self-hosted GitHub runner for running system tests. (#479)
