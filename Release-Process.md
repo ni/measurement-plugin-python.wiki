@@ -95,5 +95,5 @@ Pre-publishing steps:
 Post-publishing steps:
 
 - In `main`, update the example `pyproject.toml` dependencies. Since version 1.x.0 has been published, this should not make the "Check examples" workflow fail. 
-- In `main`, update the README.md files in the root directory, `examples` directory, and those under the individual examples to refer to the newly released version and the corresponding version of MeasurementLink and InstrumentStudio. See [#587](https://github.com/ni/measurementlink-python/pull/587) for an example.
+- In `main`, update the README.md files in the root directory and the `examples` directory to refer to the newly released version and the corresponding version of MeasurementLink and InstrumentStudio. See [#587](https://github.com/ni/measurementlink-python/pull/587) for an example.
 - In the `releases/1.x` settings, restore "Check examples" in **Require status checks to pass before merging**.
