@@ -22,7 +22,7 @@ This repo does not prefix Git tags with the letter `v`.
 
 ## Publishing
 
-This GitHub repository has an [automated workflow](https://github.com/ni/measurementlink-python/blob/main/.github/workflows/Publish_NIMS.yml) for publishing packages to PyPI and publishing documentation to GitHub Pages. 
+This GitHub repository has an [automated workflow](https://github.com/ni/measurement-plugin-python/blob/main/.github/workflows/Publish_NIMS.yml) for publishing packages to PyPI and publishing documentation to GitHub Pages. 
 
 This automated workflow is initiated by manually creating a new release in the GitHub web UI:
 - On the releases page, click **Draft a new release**.
@@ -36,9 +36,10 @@ This automated workflow is initiated by manually creating a new release in the G
 - Once the versions and release notes are ready, click **Publish release**.
 
 Once the automated workflow completes successfully, check that the new version is visible in these locations:
-- https://pypi.org/project/ni-measurementlink-service/#history
-- https://pypi.org/project/ni-measurementlink-generator/#history
-- https://ni.github.io/measurementlink-python/
+- https://pypi.org/project/ni_measurement_plugin_sdk/#history
+- https://pypi.org/project/ni_measurement_plugin_sdk_service/#history
+- https://pypi.org/project/ni_measurement_plugin_sdk_generator/#history
+- https://ni.github.io/measurement-plugin-python/
 
 ## Cherry-Picking
 
@@ -54,29 +55,29 @@ To cherry-pick a change into a release branch:
 
 ## Example Versioning
 
-Each example project has its own `pyproject.toml` that references `ni-measurementlink-service`. Normally, these should depend on a released version of `ni-measurementlink-service` (downloaded from PyPI):
+Each example project has its own `pyproject.toml` that references `ni-measurement-plugin-sdk-service`. Normally, these should depend on a released version of `ni-measurement-plugin-sdk-service` (downloaded from PyPI):
 
 ```toml
 [tool.poetry.dependencies]
-ni-measurementlink-service = {version = "^1.2.0"}
+ni-measurement-plugin-sdk-service = {version = "^1.2.0"}
 ```
 
-When updating examples to use unreleased features, it is necessary to temporarily depend on a pre-release version of `ni-measurementlink-service` (downloaded from PyPI). To do this, add `allow-prereleases`:
+When updating examples to use unreleased features, it is necessary to temporarily depend on a pre-release version of `ni-measurement-plugin-sdk-service` (downloaded from PyPI). To do this, add `allow-prereleases`:
 
 ```toml
 [tool.poetry.dependencies]
-ni-measurementlink-service = {version = "^1.3.0-dev2", allow-prereleases = true}
+ni-measurement-plugin-sdk-service = {version = "^1.3.0-dev2", allow-prereleases = true}
 ```
 
-It may also be necessarily to temporarily depend on the local copy of `ni-measurementlink-service`, until the next pre-release is built. To do this, uncomment the `ni-measurementlink-service` dependency in the dev dependency group:
+It may also be necessarily to temporarily depend on the local copy of `ni-measurement-plugin-sdk-service`, until the next pre-release is built. To do this, uncomment the `ni-measurement-plugin-sdk-service` dependency in the dev dependency group:
 
 ```toml
 [tool.poetry.dependencies]
-ni-measurementlink-service = {version = "^1.3.0-dev2", allow-prereleases = true}
+ni-measurement-plugin-sdk-service = {version = "^1.3.0-dev2", allow-prereleases = true}
 
 [tool.poetry.group.dev.dependencies]
 # Uncomment to use prerelease dependencies.
-# ni-measurementlink-service = {path = "../..", develop = true}
+# ni-measurement-plugin-sdk-service = {path = "../..", develop = true}
 ```
 
 In the future, we may be able to eliminate this complexity if [Poetry adds support for workspaces and sub-projects](https://www.github.com/python-poetry/poetry/issues/2270) or we adopt a Poetry workspace plugin.
@@ -85,15 +86,15 @@ In the future, we may be able to eliminate this complexity if [Poetry adds suppo
 
 Pre-publishing steps:
 
-- In `releases/1.x`, update the `ni-measurementlink-service` and `ni-measurementlink-generator` `pyproject.toml` files to specify `version = 1.x.0`, in order to work around https://github.com/ni/measurementlink-python/issues/162
+- In `releases/1.x`, update the `ni-measurement-plugin-sdk-service` and `ni-measurement-plugin-sdk-generator` `pyproject.toml` files to specify `version = 1.x.0`, in order to work around https://github.com/ni/measurementlink-python/issues/162
 - In `releases/1.x`, update the example `pyproject.toml` dependencies:
   - Ensure that all examples depend on a released version such as "^1.x.0" (not "^1.x.0-dev3").
   - Ensure that `allow-prereleases` has been removed from all examples.
   - Ensure that the `file = "../.."` dependencies in the dev dependency group have been commented out.
-- In the `releases/1.x` settings, temporarily remove "Check examples" from **Require status checks to pass before merging**. This is necessary because the example projects now depend on a version of `ni-measurementlink-service` that has not been published.
+- In the `releases/1.x` settings, temporarily remove "Check examples" from **Require status checks to pass before merging**. This is necessary because the example projects now depend on a version of `ni-measurement-plugin-sdk-service` that has not been published.
 
 Post-publishing steps:
 
 - In `main`, update the example `pyproject.toml` dependencies. Since version 1.x.0 has been published, this should not make the "Check examples" workflow fail. 
-- In `main`, update the README.md files in the root directory and the `examples` directory to refer to the newly released version and the corresponding version of MeasurementLink and InstrumentStudio. See [#587](https://github.com/ni/measurementlink-python/pull/587) for an example.
+- In `main`, update the README.md files in the root directory and the `examples` directory to refer to the newly released version and the corresponding version of InstrumentStudio. See [#587](https://github.com/ni/measurement-plugin-python/pull/587) for an example.
 - In the `releases/1.x` settings, restore "Check examples" in **Require status checks to pass before merging**.
