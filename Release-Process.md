@@ -91,10 +91,10 @@ Pre-publishing steps:
   - Ensure that all examples depend on a released version such as "^1.x.0" (not "^1.x.0-dev3").
   - Ensure that `allow-prereleases` has been removed from all examples.
   - Ensure that the `file = "../.."` dependencies in the dev dependency group have been commented out.
-- In the `releases/1.x` settings, temporarily remove "Check examples" from **Require status checks to pass before merging**. This is necessary because the example projects now depend on a version of `ni-measurement-plugin-sdk-service` that has not been published.
+- In the `releases/1.x` settings, temporarily remove "Run CI / Check examples / Check examples" and "Run CI / Check NIMG / Check NIMG" from **Require status checks to pass before merging**. This is necessary because the example projects now depend on a version of `ni-measurement-plugin-sdk-service` that has not been published.
 
 Post-publishing steps:
 
 - In `main`, update the example `pyproject.toml` dependencies. Since version 1.x.0 has been published, this should not make the "Check examples" workflow fail. 
 - In `main`, update the README.md files in the root directory and the `examples` directory to refer to the newly released version and the corresponding version of InstrumentStudio. See [#587](https://github.com/ni/measurement-plugin-python/pull/587) for an example.
-- In the `releases/1.x` settings, restore "Check examples" in **Require status checks to pass before merging**.
+- In the `releases/1.x` settings, restore "Run CI / Check examples / Check examples" and "Run CI / Check NIMG / Check NIMG" in **Require status checks to pass before merging**.
