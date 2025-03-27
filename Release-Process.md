@@ -91,6 +91,8 @@ Pre-publishing steps:
   - Ensure that all examples depend on a released version such as "^1.x.0" (not "^1.x.0-dev3").
   - Ensure that `allow-prereleases` has been removed from all examples.
   - Ensure that the `file = "../.."` dependencies in the dev dependency group have been commented out.
+    > [!NOTE]
+    > The reason we comment out the file dependencies is so that the examples in the distribution `.zip` file work without the rest of the Git repo. Do not comment out the file dependencies for projects in `packages/` because this reason does not apply to them and their build/test workflow requires file dependencies.
 - In the `releases/1.x` settings, temporarily remove "Run CI / Check examples / Check examples" and "Run CI / Check NIMG / Check NIMG" from **Require status checks to pass before merging**. This is necessary because the example projects now depend on a version of `ni-measurement-plugin-sdk-service` that has not been published.
 
 Post-publishing steps:
