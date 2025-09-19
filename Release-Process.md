@@ -9,7 +9,7 @@ During finalization, we create a release branch (e.g. `releases/1.2`) in order t
 - This project uses semantic versioning. Compatibility breakage should be rare and should be accompanied by incrementing the major version.
   - This does not apply to examples or code that ships with the examples (e.g. `_helpers.py`, `_nidcpower_helpers.py`, `teststand_fixture.py`).
 - After creating a new release branch, update `pyproject.toml` in the `main` branch to have the next pre-release version number. For example, after creating `releases/1.2`, update `pyproject.toml` to specify `version = "1.3.0-dev0"`. This reduces confusion about which branch is which.
-- It is not necessary to manually update the version in `pyproject.toml` before publishing each pre-release or release. The publish workflow does this automatically.
+- The publish workflow requires the release tag to match the version in `pyproject.toml`. You may need to edit the version in `pyproject.toml` prior to creating a release. After publishing the package, the publish workflow automatically creates a PR to update the version of `pyproject.toml` for the next build.
 - Manually update the `-devN` version when adding a new feature, so that you can update the examples that use the new feature to depend on this version.
 
 ## Tagging
@@ -26,7 +26,7 @@ This GitHub repository has an [automated workflow](https://github.com/ni/measure
 
 This automated workflow is initiated by manually creating a new release in the GitHub web UI:
 - On the releases page, click **Draft a new release**.
-- Choose a tag for the new release, based on the desired version number. The publish workflow will automatically update the version number in `pyproject.toml` based on the tag.
+- Choose a tag for the new release, based on the desired version number. The publish workflow will validate that the version number in `pyproject.toml` matches this tag.
 - Choose the appropriate target branch for the new release:
   - Early pre-releases should be released from `main`.
   - Late pre-release and official releases should be released from a release branch such as `releases/1.2`.
@@ -40,6 +40,8 @@ Once the automated workflow completes successfully, check that the new version i
 - https://pypi.org/project/ni_measurement_plugin_sdk_service/#history
 - https://pypi.org/project/ni_measurement_plugin_sdk_generator/#history
 - https://ni.github.io/measurement-plugin-python/
+
+The automated workflow will create a PR with a title like "chore: Update project versions". Close and re-open the PR to run checks, as a workaround for https://github.com/ni/python-actions/issues/6, then review and merge the PR.
 
 ## Cherry-Picking
 
