@@ -31,7 +31,7 @@ This automated workflow is initiated by manually creating a new release in the G
   - Early pre-releases should be released from `main`.
   - Late pre-release and official releases should be released from a release branch such as `releases/1.2`.
 - If this is a pre-release, check **Set as a pre-release**. If this is an official release, uncheck **Set as a pre-release** and check **Set as the latest release**.
-- Click **Generate release notes** and edit the generated release notes for brevity and style.
+- Click **Generate release notes** and edit the generated release notes for brevity and style. If this is an official release, consider copy/pasting the release notes from the pre-releases leading up to this release and merging them together.
 - Click **Save draft**. Consider sharing the link to the draft release with the other repo maintainers.
 - Once the versions and release notes are ready, click **Publish release**.
 
