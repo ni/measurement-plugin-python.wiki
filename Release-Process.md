@@ -88,7 +88,7 @@ In the future, we may be able to eliminate this complexity if [Poetry adds suppo
 
 Pre-publishing steps:
 
-- In `releases/1.x`, update the `ni-measurement-plugin-sdk-service` and `ni-measurement-plugin-sdk-generator` `pyproject.toml` files to specify `version = 1.x.0`, in order to work around https://github.com/ni/measurement-plugin-python/issues/162
+- In `releases/1.x`, update the `ni-measurement-plugin-sdk-service` and `ni-measurement-plugin-sdk-generator` `pyproject.toml` files to specify `version = 1.x.0` so the version matches the release about to be published.
 - In `releases/1.x`, update the example `pyproject.toml` dependencies:
   - Ensure that all examples depend on a released version such as "^1.x.0" (not "^1.x.0-dev3").
   - Ensure that `allow-prereleases` has been removed from all examples.
